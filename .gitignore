@@ -1,1 +1,13 @@
+# Dependencies
+node_modules/
 
+# Environment variables
+.evn
+.env.*
+
+# Opereating System files
+.DS_Store
+Thumbs.db
+
+# Editor Settings
+.vscode/
