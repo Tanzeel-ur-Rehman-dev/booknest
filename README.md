@@ -1,7 +1,7 @@
 # Booknest
 A responsive book discovery and reading list web application.
 
-## project Description
+## Project Description
 BookNest allows users to discover books search by title or author, view book details, and manage their personal reading list.
 
 ## Technologies
