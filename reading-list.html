@@ -1,28 +1,159 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover and explore books with BookNest.">
-    <title>BookNest | Home</title>
+    <title>BookNest - Reading List</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <nav>
-            <a href="index.html">BookNest</a>
+    <!-- Navbar -->
+    <header class="navbar">
+        <h2>BookNest</h2>
 
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="reading-list.html">Reading List</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="reading-list.html" class="active">Reading List</a>
+            <a href="contact.html">Contact</a>
         </nav>
     </header>
-      <footer>
-        <p>&copy; 2026 BookNest. All rights reserved.</p>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <h1>My Reading List</h1>
+        <p class="subtitle">
+            Keep track of the books you want to read, are reading, or have finished.
+        </p>
+
+        <!-- Sorting -->
+        <div class="sort-section">
+            <strong>Sort by</strong>
+            <button onclick="sortBooks('title')">Title</button>
+            <button onclick="sortBooks('year')">Year</button>
+
+            <label>
+                <input type="checkbox" id="hasCover">
+                Has Cover
+            </label>
+        </div>
+
+        <!-- Books -->
+        <div class="books-list" id="booksList">
+
+            <div class="book-item" data-title="Frankenstein" data-year="1818" data-cover="false">
+
+                <div class="book-cover">Cover</div>
+
+                <div class="book-info">
+                    <h3>Frankenstein</h3>
+                    <p>Mary Shelley</p>
+                    <small>1818</small>
+                </div>
+
+                <div class="status-section">
+                    <strong>Reading status</strong>
+
+                    <div class="status-buttons">
+                        <button onclick="setStatus(this)">Want to Read</button>
+                        <button class="selected" onclick="setStatus(this)">Reading</button>
+                        <button onclick="setStatus(this)">Finished</button>
+                    </div>
+                </div>
+
+                <button class="remove-btn" onclick="removeBook(this)">
+                    Remove
+                </button>
+
+            </div>
+
+
+            <div class="book-item" data-title="Pride and Prejudice" data-year="1813" data-cover="false">
+
+                <div class="book-cover">Cover</div>
+
+                <div class="book-info">
+                    <h3>Pride and Prejudice</h3>
+                    <p>Jane Austen</p>
+                    <small>1813</small>
+                </div>
+
+                <div class="status-section">
+                    <strong>Reading status</strong>
+
+                    <div class="status-buttons">
+                        <button class="selected" onclick="setStatus(this)">Want to Read</button>
+                        <button onclick="setStatus(this)">Reading</button>
+                        <button onclick="setStatus(this)">Finished</button>
+                    </div>
+                </div>
+
+                <button class="remove-btn" onclick="removeBook(this)">
+                    Remove
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <strong>BookNest</strong>
+        <span>© BookNest</span>
     </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Change Reading Status
+        function setStatus(button) {
+            const buttons = button.parentElement.querySelectorAll("button");
+
+            buttons.forEach(btn => btn.classList.remove("selected"));
+
+            button.classList.add("selected");
+        }
+
+        // Remove Book
+        function removeBook(button) {
+            button.closest(".book-item").remove();
+        }
+
+        // Sort Books
+        function sortBooks(type) {
+            const list = document.getElementById("booksList");
+            const books = Array.from(list.children);
+
+            books.sort((a, b) => {
+                if (type === "title") {
+                    return a.dataset.title.localeCompare(b.dataset.title);
+                }
+
+                return Number(a.dataset.year) - Number(b.dataset.year);
+            });
+
+            books.forEach(book => list.appendChild(book));
+        }
+
+        // Filter Books Having Cover
+        document.getElementById("hasCover").addEventListener("change", function() {
+            const books = document.querySelectorAll(".book-item");
+
+            books.forEach(book => {
+                if (this.checked && book.dataset.cover !== "true") {
+                    book.style.display = "none";
+                } else {
+                    book.style.display = "flex";
+                }
+            });
+        });
+
+    </script>
 
 </body>
 </html>
-
