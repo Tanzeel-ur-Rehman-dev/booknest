@@ -1,116 +1,114 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover and explore books with BookNest.">
-    <title>BookNest | Home</title>
+    <title>BookNest - Home</title>
+    <link rel="stylesheet" href="CSS/base.css">
 </head>
+
 <body>
 
+    <!-- Navbar -->
     <header>
         <h2>BookNest</h2>
 
         <nav>
             <a href="index.html">Home</a>
-            <a href="reading-list.html" class="active">Reading List</a>
+            <a href="reading-list.html">Reading List</a>
             <a href="contact.html">Contact</a>
         </nav>
     </header>
 
-    <main>
+    <hr>
 
-        <section>
-            <h1>Discover your Next Favourite Books </h1>
+    <!-- Hero Section -->
+    <section>
+        <h1>Discover Your Next Favourite Book</h1>
 
-            <p>
-                Explore thousands of books, discover new authors,
-                and build your personal reading list.
-            </p>
+        <p>
+            Explore trending books or search for a title or author
+            to find your next read.
+        </p>
 
-            <form id="search-form">
-                <label for="search-input">Search Books</label>
+        <form action="#" method="get">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by book title or author">
 
-                <input
-                    type="search"
-                    id="search-input"
-                    placeholder="Search by book title or author"
-                    required
-                >
+            <button type="submit">Search</button>
+        </form>
+    </section>
 
-                <button type="submit">Search</button>
-            </form>
-        </section>
+    <hr>
 
-        <section>
-            <h2>Trending Books</h2>
+    <!-- Trending Books -->
+    <section>
+        <h2>Trending Books</h2>
 
-<section class="books-section">
-    
+        <div>
+            <article>
+                <img src="https://placehold.co/180x200?text=Book+Cover"
+                     alt="Pride and Prejudice book cover">
+                     <a href="book.html?prideandprejudi">
+                         
+                         <h3>Pride and Prejudice</h3>
+                     </a>
 
-    <div class="books-container">
+                     
 
-        <div class="book-card">
-            <div class="book-cover">
-                <h3>Atomic Habits</h3>
-                <p>James Clear</p>
-                <span>2018</span>
-            </div>
+                <p>Jane Austen</p>
+                <p>1813</p>
+            </article>
+
+            <article>
+                <img src="https://placehold.co/180x200?text=Book+Cover"
+                     alt="Frankenstein book cover">
+                     
+
+                <a href="book.html">
+                    <h3>Frankenstein</h3>
+
+                </a>
+
+                     
+
+                <p>Mary Shelley</p>
+                <p>1818</p>
+            </article>
+
+            <article>
+                <img src="https://placehold.co/180x200?text=Book+Cover"
+                     alt="Little Women book cover">
+                <a href="book.html">
+                    
+                    <h3>Little Women</h3>
+                </a>
+                <p>Louisa May Alcott</p>
+                <p>1868</p>
+            </article>
+
+            <article>
+                <img src="https://placehold.co/180x200?text=Book+Cover"
+                     alt="The Secret Garden book cover">
+                <a href="book.html">
+                    
+                    <h3>The Secret Garden</h3>
+                </a>
+                <p>Frances Hodgson Burnett</p>
+                <p>1911</p>
+            </article>
         </div>
+    </section>
 
-        <div class="book-card">
-            <div class="book-cover">
-                <h3>The Alchemist</h3>
-                <p>Paulo Coelho</p>
-                <span>1988</span>
-            </div>
-        </div>
+    <hr>
 
-        <div class="book-card">
-            <div class="book-cover">
-                <h3>Rich Dad Poor Dad</h3>
-                <p>Robert Kiyosaki</p>
-                <span>1997</span>
-            </div>
-        </div>
-
-        <div class="book-card">
-            <div class="book-cover">
-                <h3>Deep Work</h3>
-                <p>Cal Newport</p>
-                <span>2016</span>
-            </div>
-        </div>
-
-        <div class="book-card">
-            <div class="book-cover">
-                <h3>Think and Grow Rich</h3>
-                <p>Napoleon Hill</p>
-                <span>1937</span>
-            </div>
-        </div>
-
-        <div class="book-card">
-            <div class="book-cover">
-                <h3>Ikigai</h3>
-                <p>Hector Garcia</p>
-                <span>2016</span>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-
-            <div id="book-results">
-                <!-- Book cards will be added here using JavaScript -->
-            </div>
-        </section>
-
-    </main>
-
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 BookNest. All rights reserved.</p>
+        <h4>BookNest</h4>
+        <p>&copy; BookNest</p>
     </footer>
 
 </body>
