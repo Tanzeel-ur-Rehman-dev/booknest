@@ -32,17 +32,30 @@
             to find your next read.
         </p>
 
-        <form action="#" method="get">
-            <input
-                type="text"
-                name="search"
-                placeholder="Search by book title or author">
+        <form id="searchForm" action="#" method="get">
+    <input
+        type="text"
+        id="searchInput"
+        name="search"
+        placeholder="Search by book title or author"
+        required
+    >
 
-            <button type="submit">Search</button>
-        </form>
+    <button type="submit">Search</button>
+</form>
     </section>
+    <!-- Search Results -->
+    <!-- <section id="searchSection" hidden>
+        <h2>Search Results</h2>
+        <p id="searchStatus"></p>
+        <div id="searchResults"></div>
+    </section> -->
+    
 
-    <hr>
+    <!-- Trending Books -->
+    
+
+    
 
     <!-- Trending Books -->
     <section>
@@ -94,8 +107,8 @@
                 <img src="https://placehold.co/180x200?text=Book+Cover"
                      alt="The Secret Garden book cover">
                 <a href="book.html">
-                    
                     <h3>The Secret Garden</h3>
+
                 </a>
                 <p>Frances Hodgson Burnett</p>
                 <p>1911</p>

@@ -776,3 +776,25 @@ footer span {
         gap: 8px;
     }
 }
+/* Trending Books Layout */
+section:not(#searchSection) > div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+section:not(#searchSection) article {
+    flex: 0 0 200px;
+}
+
+/* Search Results Layout */
+#searchResults {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+#searchResults .api-book-card {
+    display: block;
+}
